@@ -1,103 +1,78 @@
-import Image from "next/image";
+import Link from "next/link";
+import React from "react";
 
-export default function Home() {
+const HomePage: React.FC = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <section>
+      {/* Hero with picture */}
+      <div className="bg-white rounded-lg shadow-lg p-6 md:flex md:items-center md:gap-6">
+        <div className="w-40 h-40 md:w-48 md:h-48 flex-shrink-0 mx-auto md:mx-0">
+          {/* Place your photo at public/profile.jpg */}
+          <img
+            src="/abc.jpg"
+            alt="Intazar Khan"
+            className="w-full h-full object-cover rounded-full border-4 border-sky-500"
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="mt-4 md:mt-0 text-center md:text-left">
+          <h1 className="text-3xl md:text-4xl font-extrabold">Intazar Khan</h1>
+          <p className="text-sky-700 font-medium mt-1">Creative Designer &amp; Innovative Thinker</p>
+
+          <p className="mt-3 text-gray-700 max-w-xl">
+            Transforming ideas into reality — I craft modern brand experiences, digital products,
+            and marketing solutions that deliver measurable results. Passionate about design, strategy,
+            and building efficient workflows to help clients grow.
+          </p>
+
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 justify-center md:justify-start">
+            <Link href="/cv" className="bg-sky-600 text-white px-4 py-2 rounded font-semibold shadow">
+              View CV
+            </Link>
+            <a href="/resume.pdf" download className="border border-sky-600 text-sky-600 px-4 py-2 rounded font-medium">
+              Download PDF
+            </a>
+            <Link href="/projects" className="text-sm text-gray-600 underline">See Projects</Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick cards */}
+      <div className="mt-8 grid md:grid-cols-3 gap-6">
+        <div className="bg-white p-4 rounded shadow">
+          <h3 className="font-semibold">Core</h3>
+          <p className="text-sm text-gray-600 mt-2">Next.js · TypeScript · TailwindCSS</p>
+        </div>
+        <div className="bg-white p-4 rounded shadow">
+          <h3 className="font-semibold">Contact</h3>
+          <p className="text-sm text-gray-600 mt-2">+92 345 5620621 · abbasnafees682@gmail.com</p>
+        </div>
+        <div className="bg-white p-4 rounded shadow">
+          <h3 className="font-semibold">Location</h3>
+          <p className="text-sm text-gray-600 mt-2">Lahore, Pakistan</p>
+        </div>
+      </div>
+
+      {/* Featured highlights */}
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold mb-4">Work Highlights</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-white p-4 rounded shadow">
+            <h4 className="font-semibold">Doubled website traffic</h4>
+            <p className="text-sm text-gray-600 mt-1">Increased visibility for a local bakery.</p>
+          </div>
+          <div className="bg-white p-4 rounded shadow">
+            <h4 className="font-semibold">Top Google ranking</h4>
+            <p className="text-sm text-gray-600 mt-1">Placed a regional law firm on the first page.</p>
+          </div>
+          <div className="bg-white p-4 rounded shadow">
+            <h4 className="font-semibold">+40% E-commerce sales</h4>
+            <p className="text-sm text-gray-600 mt-1">Custom platform that boosted sales for a retailer.</p>
+          </div>
+        </div>
+      </section>
+    </section>
   );
-}
+};
+
+export default HomePage;
